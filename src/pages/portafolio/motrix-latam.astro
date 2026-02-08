@@ -164,6 +164,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <span class="tag">MVP</span>
       </div>
     </section>
+
+    <section class="map-section">
+      <h2>Presencia en Latinoamérica</h2>
+      <p class="map-intro">Pasa el cursor sobre cada país para ver los talleres que utilizan Motrix Latam.</p>
+      <div class="map-wrapper">
+        <img src="/latinAmericaLow.svg" alt="Mapa de Latinoamérica" id="latam-map-img" style="display:none;" />
+        <svg id="latam-map" viewBox="130 360 260 310" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <div id="map-tooltip" class="map-tooltip" style="display:none;">
+          <h3 id="tooltip-country"></h3>
+          <div id="tooltip-content"></div>
+        </div>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -344,13 +358,132 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     line-height: 1.6;
   }
 
-  .overview, .features, .tech, .status {
+  .overview, .features, .tech, .status, .map-section {
     margin-bottom: 3rem;
   }
 
-  .overview h2, .features h2, .tech h2, .status h2 {
+  .overview h2, .features h2, .tech h2, .status h2, .map-section h2 {
     font-size: 1.75rem;
     margin-bottom: 1.5rem;
+  }
+
+  /* Mapa interactivo */
+  .map-intro {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+
+  .map-wrapper {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  #latam-map {
+    width: 100%;
+    height: auto;
+    background: #1e293b;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  #latam-map :global(.land) {
+    fill: var(--bg-alt);
+    stroke: #94a3b8;
+    stroke-width: 1.2;
+    cursor: pointer;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+
+  #latam-map :global(.land:hover) {
+    fill: var(--primary);
+    stroke: var(--secondary);
+  }
+
+  #latam-map :global(.land.has-clients) {
+    fill: #dbeafe;
+    stroke: var(--primary);
+  }
+
+  #latam-map :global(.land.has-clients:hover) {
+    fill: var(--primary);
+  }
+
+  #latam-map :global(.land.unavailable) {
+    fill: #fecaca;
+    stroke: #ef4444;
+  }
+
+  #latam-map :global(.land.unavailable:hover) {
+    fill: #f87171;
+    stroke: #dc2626;
+  }
+
+  .map-tooltip {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    min-width: 220px;
+    max-width: 300px;
+    pointer-events: none;
+  }
+
+  .map-tooltip h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .map-tooltip :global(.workshop-item) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .map-tooltip :global(.workshop-item:last-child) {
+    border-bottom: none;
+  }
+
+  .map-tooltip :global(.workshop-logo) {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 0.375rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--text-light);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .map-tooltip :global(.workshop-logo img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+  }
+
+  .map-tooltip :global(.workshop-name) {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .map-tooltip :global(.no-clients) {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-style: italic;
   }
 
   .overview p {
@@ -415,7 +548,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       font-size: 1.1rem;
     }
 
-    .overview h2, .features h2, .tech h2, .status h2 {
+    .overview h2, .features h2, .tech h2, .status h2, .map-section h2 {
       font-size: 1.5rem;
     }
 
@@ -474,4 +607,126 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   });
 
   startAuto();
+</script>
+
+<script>
+  // Datos de talleres por país (edita aquí para agregar/quitar talleres)
+  // Usa IDs en mayúsculas: VE, CO, MX, AR, BR, CL, PE, EC, etc.
+  // logo: ruta a imagen en public/, o null para mostrar iniciales
+  const workshopData: Record<string, { name: string; logo: string | null }[]> = {
+    EC: [
+      { name: 'MasterMechanic', logo: '/companies/mastermechanic.png' },
+      { name: 'SCANEQ', logo: '/companies/scania.png' },
+      { name: 'PROCARS', logo: '/companies/procars.png' },
+      { name: 'Josmantruck', logo: '' },
+    ],
+    // Agrega más países aquí, por ejemplo:
+    // CO: [
+    //   { name: 'Taller Bogotá', logo: '/logos/taller-bogota.png' },
+    //   { name: 'AutoService Medellín', logo: null },
+    // ],
+  };
+
+  const countryNames: Record<string, string> = {
+    MX: 'México', GT: 'Guatemala', HN: 'Honduras', SV: 'El Salvador',
+    NI: 'Nicaragua', CR: 'Costa Rica', PA: 'Panamá', CO: 'Colombia',
+    VE: 'Venezuela', EC: 'Ecuador', PE: 'Perú', BO: 'Bolivia',
+    BR: 'Brasil', PY: 'Paraguay', UY: 'Uruguay', CL: 'Chile',
+    AR: 'Argentina', DO: 'República Dominicana', CU: 'Cuba', PR: 'Puerto Rico',
+    BS: 'Bahamas', BZ: 'Belice', HT: 'Haití', JM: 'Jamaica',
+    GY: 'Guyana', SR: 'Surinam', GF: 'Guayana Francesa', TT: 'Trinidad y Tobago',
+    FK: 'Islas Malvinas',
+  };
+
+  // Cargar paths del SVG externo
+  async function loadMap() {
+    const res = await fetch('/latinAmericaLow.svg');
+    const text = await res.text();
+    const parser = new DOMParser();
+    const svgDoc = parser.parseFromString(text, 'image/svg+xml');
+    const paths = svgDoc.querySelectorAll('path.land');
+    const targetSvg = document.getElementById('latam-map')!;
+
+    paths.forEach(path => {
+      const clone = path.cloneNode(true) as SVGPathElement;
+      // Resetear estilos inline del SVG original
+      clone.removeAttribute('style');
+      targetSvg.appendChild(clone);
+    });
+
+    initMap();
+  }
+
+  function initMap() {
+    const tooltip = document.getElementById('map-tooltip') as HTMLDivElement;
+    const tooltipCountry = document.getElementById('tooltip-country') as HTMLHeadingElement;
+    const tooltipContent = document.getElementById('tooltip-content') as HTMLDivElement;
+    const mapWrapper = document.querySelector('.map-wrapper') as HTMLDivElement;
+
+    // Marcar regiones no disponibles
+    const unavailable = ['BS', 'BZ', 'GY', 'SR', 'GF', 'FK', 'JM', 'HT', 'TT'];
+    unavailable.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('unavailable');
+    });
+
+    // Marcar países con clientes
+    Object.keys(workshopData).forEach(id => {
+      const el = document.getElementById(id);
+      if (el && workshopData[id].length > 0) {
+        el.classList.add('has-clients');
+      }
+    });
+
+    function getInitials(name: string): string {
+      return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    document.querySelectorAll('#latam-map .land').forEach(country => {
+      country.addEventListener('mouseenter', () => {
+        const id = (country as SVGElement).id;
+        const name = countryNames[id] || (country as SVGElement).getAttribute('title') || id;
+        const workshops = workshopData[id];
+
+        tooltipCountry.textContent = name;
+
+        if (workshops && workshops.length > 0) {
+          tooltipContent.innerHTML = workshops.map(w => `
+            <div class="workshop-item">
+              <div class="workshop-logo">
+                ${w.logo ? `<img src="${w.logo}" alt="${w.name}" />` : getInitials(w.name)}
+              </div>
+              <span class="workshop-name">${w.name}</span>
+            </div>
+          `).join('');
+        } else if (unavailable.includes(id)) {
+          tooltipContent.innerHTML = '<p class="no-clients">No disponible</p>';
+        } else {
+          tooltipContent.innerHTML = '<p class="no-clients">Próximamente</p>';
+        }
+
+        tooltip.style.display = 'block';
+      });
+
+      country.addEventListener('mousemove', (e) => {
+        const rect = mapWrapper.getBoundingClientRect();
+        const mouseEvent = e as MouseEvent;
+        let left = mouseEvent.clientX - rect.left + 15;
+        let top = mouseEvent.clientY - rect.top - 10;
+
+        if (left + 240 > rect.width) {
+          left = mouseEvent.clientX - rect.left - 250;
+        }
+
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      });
+
+      country.addEventListener('mouseleave', () => {
+        tooltip.style.display = 'none';
+      });
+    });
+  }
+
+  loadMap();
 </script>
