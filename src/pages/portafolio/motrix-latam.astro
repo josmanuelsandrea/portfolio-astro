@@ -1,0 +1,477 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Motrix Latam" description="Caso de estudio: Motrix Latam — SaaS multi-tenant para talleres automotrices en Latinoamérica.">
+  <div class="container">
+    <a href="/portafolio" class="back-link">← Volver al portafolio</a>
+
+    <header class="hero">
+      <div class="badge">Caso de Estudio</div>
+      <h1>Motrix Latam</h1>
+      <p class="subtitle">Plataforma SaaS multi-tenant para la gestión integral de talleres automotrices</p>
+
+      <div class="slideshow">
+        <div class="slides">
+          <div class="slide active" data-index="0">
+            <div class="slide-image">
+              <img src="/slides/ALLINONE.png" alt="Dashboard de Motrix Latam" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-img">Screenshot del dashboard</div>
+            </div>
+            <div class="slide-text">
+              <h2>Gestión simplificada</h2>
+              <p>Una sola plataforma para administrar órdenes de trabajo, historial de repuestos y seguimiento de clientes.</p>
+            </div>
+          </div>
+          <div class="slide" data-index="1">
+            <div class="slide-image">
+              <img src="/slides/motrix-ordenes.png" alt="Órdenes de trabajo en Motrix" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-img">Screenshot de órdenes</div>
+            </div>
+            <div class="slide-text">
+              <h2>Arquitectura multi-tenant</h2>
+              <p>Cada taller opera con datos aislados sobre una infraestructura compartida que reduce costos.</p>
+            </div>
+          </div>
+          <div class="slide" data-index="2">
+            <div class="slide-image">
+              <img src="/slides/MOTRIXLATAM.png" alt="Historial de repuestos en Motrix" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-img">Screenshot de historial de repuestos</div>
+            </div>
+            <div class="slide-text">
+              <h2>Hecho para Latinoamérica</h2>
+              <p>Diseñado desde la experiencia real en talleres automotrices de la región.</p>
+            </div>
+          </div>
+          <div class="slide" data-index="3">
+            <div class="slide-image">
+              <img src="/slides/STACK.png" alt="Seguimiento de clientes en Motrix" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-img">Screenshot de seguimiento de clientes</div>
+            </div>
+            <div class="slide-text">
+              <h2>Tecnología moderna</h2>
+              <p>Construido con ASP.NET Core 8, Angular, PostgreSQL y Amazon Web Services.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slideshow-controls">
+          <button class="slide-btn prev" aria-label="Slide anterior">&#8249;</button>
+          <div class="dots">
+            <button class="dot active" data-index="0" aria-label="Ir al slide 1"></button>
+            <button class="dot" data-index="1" aria-label="Ir al slide 2"></button>
+            <button class="dot" data-index="2" aria-label="Ir al slide 3"></button>
+            <button class="dot" data-index="3" aria-label="Ir al slide 4"></button>
+          </div>
+          <button class="slide-btn next" aria-label="Siguiente slide">&#8250;</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="overview">
+      <h2>El Problema</h2>
+      <p>
+        Los talleres automotrices en Latinoamérica dependen en gran medida de procesos manuales,
+        libretas, hojas de cálculo y comunicación informal para gestionar órdenes de trabajo,
+        historial de repuestos y relaciones con clientes. Esto genera ineficiencias operativas,
+        pérdida de información y dificultad para escalar el negocio.
+      </p>
+    </section>
+
+    <section class="overview">
+      <h2>La Solución</h2>
+      <p>
+        Motrix Latam es una plataforma SaaS diseñada específicamente para talleres automotrices.
+        Estandariza los procesos de gestión de órdenes de trabajo, historial de repuestos utilizados y
+        seguimiento de clientes en una sola herramienta accesible desde cualquier dispositivo.
+      </p>
+      <p>
+        La arquitectura multi-tenant permite que cada taller opere de forma aislada con sus propios
+        datos, mientras se comparte una infraestructura eficiente que reduce costos operativos.
+      </p>
+    </section>
+
+    <section class="features">
+      <h2>Funcionalidades Clave</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Órdenes de Trabajo</h3>
+          <p>Creación, seguimiento y cierre de órdenes con historial completo por vehículo.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Historial de Repuestos</h3>
+          <p>Registro detallado de los repuestos utilizados en cada orden de trabajo para trazabilidad y consulta</p>
+        </div>
+        <div class="feature-card">
+          <h3>Seguimiento de Clientes</h3>
+          <p>
+            Historial completo por cliente y vehículo para ofrecer un mejor servicio y fidelización. 
+            Además de un módulo dedicado al tracking de mantenimientos realizados y próximos.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Multi-tenant</h3>
+          <p>
+            Capacidad de alojar múltiples talleres en una sola instancia de la aplicación, con datos completamente aislados para cada uno, lo que permite una gestión eficiente y segura de la información.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech">
+      <h2>Stack Tecnológico</h2>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <h3>ASP.NET Core 8</h3>
+          <p>Framework backend para APIs RESTful con alto rendimiento y tipado fuerte con C#.</p>
+        </div>
+        <div class="tech-item">
+          <h3>PostgreSQL</h3>
+          <p>Base de datos relacional con soporte nativo para esquemas separados por tenant.</p>
+        </div>
+        <div class="tech-item">
+          <h3>Angular Framework</h3>
+          <p>Framework frontend para construir una interfaz de usuario interactiva, responsiva y de alto rendimiento.</p>
+        </div>
+        <div class="tech-item">
+          <h3>Amazon Web Services</h3>
+          <p>Infraestructura cloud para hosting, escalabilidad automática y servicios gestionados de alta disponibilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview">
+      <h2>Origen del Proyecto</h2>
+      <p>
+        La idea nació de mi experiencia como Asesor de servicios en Scania, donde vi de primera mano
+        las dificultades que enfrentan los talleres para gestionar sus operaciones diarias.
+        Esa vivencia me motivó a crear una herramienta que resolviera estos problemas
+        desde la perspectiva de alguien que conoce la industria.
+      </p>
+      <p>
+        Si quieres conocer más a fondo la historia detrás de Motrix Latam y los retos que enfrenté,
+        te invito a leer <a href="/blog/primer-post" class="blog-link">mi artículo en el blog</a>.
+      </p>
+    </section>
+
+    <section class="status">
+      <h2>Estado Actual</h2>
+      <p>
+        Motrix Latam actualmente se encuentra desplegado en producción y al mismo tiempo en desarrollo activo. La arquitectura base y los módulos
+        principales están en construcción.
+      </p>
+      <div class="tags">
+        <span class="tag">En desarrollo</span>
+        <span class="tag">MVP</span>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .blog-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+    transition: opacity 0.2s;
+  }
+
+  .blog-link:hover {
+    opacity: 0.8;
+  }
+
+  .hero {
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  /* Slideshow */
+  .slideshow {
+    margin-top: 2.5rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .slides {
+    position: relative;
+    min-height: 180px;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slide-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .placeholder-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--border);
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .slide-text h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .slide-text p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .slideshow-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem 2rem 1.5rem;
+  }
+
+  .slide-btn {
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .slide-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: var(--border);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .dot.active {
+    background: var(--primary);
+    transform: scale(1.3);
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .overview, .features, .tech, .status {
+    margin-bottom: 3rem;
+  }
+
+  .overview h2, .features h2, .tech h2, .status h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .overview p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+
+  .features-grid, .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-card, .tech-item {
+    background: var(--bg-alt);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+  }
+
+  .feature-card h3, .tech-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-card p, .tech-item p {
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .status p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: var(--bg-alt);
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+    }
+
+    .overview h2, .features h2, .tech h2, .status h2 {
+      font-size: 1.5rem;
+    }
+
+    .features-grid, .tech-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .slide {
+      grid-template-columns: 1fr;
+      padding: 1.5rem;
+      gap: 1rem;
+    }
+
+    .slide-text h2 {
+      font-size: 1.25rem;
+    }
+
+    .slide-text p {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.querySelector('.slide-btn.prev');
+  const nextBtn = document.querySelector('.slide-btn.next');
+  let current = 0;
+  let timer: ReturnType<typeof setInterval>;
+
+  function goTo(index: number) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function startAuto() {
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  function resetAuto() {
+    clearInterval(timer);
+    startAuto();
+  }
+
+  prevBtn?.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  nextBtn?.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      goTo(Number((dot as HTMLElement).dataset.index));
+      resetAuto();
+    });
+  });
+
+  startAuto();
+</script>

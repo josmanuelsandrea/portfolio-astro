@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sobre Mí" description="Conoce más sobre Josmanuel Sandrea, Full Stack Developer y fundador de Motrix Latam.">
+  <div class="container">
+    <section class="hero">
+      <h1>Sobre Mí</h1>
+      <p class="subtitle">Full Stack Developer | Fundador de <span class="highlight">Motrix Latam</span></p>
+    </section>
+
+    <section class="about">
+      <p>
+        Soy Josmanuel Sandrea, desarrollador Full Stack con experiencia en la creación de soluciones
+        SaaS para la industria automotriz. Trabajo como asesor de servicios en Scania,
+        donde entendí de primera mano las necesidades operativas de los talleres automotrices.
+      </p>
+      <p>
+        Esa experiencia me llevó a fundar <strong>Motrix Latam</strong>, una plataforma SaaS multi-tenant
+        diseñada para la gestión integral de talleres automotrices en Latinoamérica.
+      </p>
+    </section>
+
+    <section class="stack">
+      <h2>Stack Tecnológico</h2>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>Backend</h3>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">ASP.NET Core 8</span>
+            <span class="tag">Entity Framework Core</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3>Base de Datos</h3>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3>Frontend</h3>
+          <div class="tags">
+            <span class="tag">Angular</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3>Herramientas</h3>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey">
+      <h2>Mi Trayectoria</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Service Advisor — Scania</h3>
+          <p>
+            Asesoré clientes en servicios de mantenimiento y reparación de vehículos pesados.
+            Aquí descubrí las ineficiencias en la gestión de talleres que me motivaron a crear una solución tecnológica.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <h3>Fundador — Motrix Latam</h3>
+          <p>
+            Diseñé y desarrollo una plataforma SaaS multi-tenant con ASP.NET Core y PostgreSQL
+            para digitalizar la operación de talleres automotrices en Latinoamérica.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 4rem 0 2rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  .highlight {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .about {
+    margin-top: 3rem;
+  }
+
+  .about p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .stack, .journey {
+    margin-top: 4rem;
+  }
+
+  .stack h2, .journey h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .stack-card {
+    background: var(--bg-alt);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+  }
+
+  .stack-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .timeline-item {
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--primary);
+  }
+
+  .timeline-item h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-item p {
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+    }
+
+    .stack-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stack h2, .journey h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>

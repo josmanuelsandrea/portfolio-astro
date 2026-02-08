@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Portafolio" description="Proyectos de Josmanuel Sandrea — SaaS, desarrollo web y soluciones para la industria automotriz.">
+  <div class="container">
+    <section class="hero">
+      <h1>Portafolio</h1>
+      <p class="subtitle">Proyectos en los que he trabajado</p>
+    </section>
+
+    <section class="projects">
+      <article class="project-card featured">
+        <div class="project-badge">Proyecto Principal</div>
+        <h2>Motrix Latam</h2>
+        <p class="project-description">
+          Plataforma SaaS multi-tenant para la gestión integral de talleres automotrices en Latinoamérica.
+          Permite administrar órdenes de trabajo, historial de repuestos y seguimiento de clientes
+          desde una sola herramienta.
+        </p>
+        <div class="tech-stack">
+          <span class="tag">ASP.NET Core 8</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">C#</span>
+          <span class="tag">Multi-tenant</span>
+          <span class="tag">Entity Framework Core</span>
+        </div>
+        <a href="/portafolio/motrix-latam" class="link">Ver caso de estudio →</a>
+      </article>
+    </section>
+
+    <section class="more">
+      <p class="coming-soon">Más proyectos próximamente.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 4rem 0 2rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  .projects {
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--bg-alt);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .project-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-card h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-description {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag {
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+
+  .link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .more {
+    margin-top: 4rem;
+  }
+
+  .coming-soon {
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+    }
+
+    .project-card {
+      padding: 1.5rem;
+    }
+
+    .project-card h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>

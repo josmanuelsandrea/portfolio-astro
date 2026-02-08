@@ -1,17 +1,320 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
+const recentPosts = (await getCollection('blog'))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Inicio">
+  <div class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Hola, soy <span class="highlight">Josmanuel Sandrea</span></h1>
+        <p class="subtitle">Full Stack Developer | Fundador de Motrix Latam</p>
+        <p class="description">
+          Creo soluciones SaaS para la industria automotriz. Especializado en 
+          ASP.NET Core, PostgreSQL y Angular. Mi misión es desarrollar soluciones informaticas que transformen las industrias tradicionales. Conoce más sobre mi trabajo y proyectos.
+        </p>
+        <div class="cta-buttons">
+          <a href="/portafolio" class="btn btn-primary">Ver Proyectos</a>
+          <a href="/contacto" class="btn btn-secondary">Contactar</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Aquí irá tu foto -->
+        <!-- <div class="placeholder-image">
+          <p>Tu foto aquí</p>
+        </div> -->
+      </div>
+    </section>
+
+    <section class="featured">
+      <h2>Proyecto Destacado</h2>
+      <div class="project-card">
+        <h3>Motrix Latam</h3>
+        <p>Plataforma SaaS multi-tenant para gestión integral de talleres automotrices</p>
+        <div class="tech-stack">
+          <span class="tag">ASP.NET Core 8</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">C#</span>
+          <span class="tag">Multi-tenant</span>
+        </div>
+        <a href="/portafolio/motrix-latam" class="link">Ver caso de estudio →</a>
+      </div>
+    </section>
+
+    <section class="recent-posts">
+      <h2>Últimas publicaciones</h2>
+      {recentPosts.length > 0 ? (
+        <div class="posts-grid">
+          {recentPosts.map((post) => (
+            <article class="post-card">
+              <a href={`/blog/${post.slug}`}>
+                <h3>{post.data.title}</h3>
+                <p class="post-date">{post.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                <p class="post-description">{post.data.description}</p>
+                <div class="post-tags">
+                  {post.data.tags.map(tag => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <a href="/blog" class="link">Ver todas las publicaciones →</a>
+      ) : (
+        <p class="coming-soon">Próximamente artículos técnicos sobre desarrollo .NET y PostgreSQL</p>
+      )}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 4rem 0;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .highlight {
+    color: var(--primary);
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .description {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .placeholder-image {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--bg-alt);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+  }
+
+  .featured, .recent-posts {
+    margin-top: 5rem;
+  }
+
+  .featured h2, .recent-posts h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .project-card {
+    background: var(--bg-alt);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+  }
+
+  .project-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag {
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+
+  .link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .coming-soon {
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .post-card {
+    background: var(--bg-alt);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .post-card a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-date {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .post-description {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .hero-image {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+    }
+
+    .description {
+      font-size: 1rem;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .btn {
+      text-align: center;
+    }
+
+    .featured, .recent-posts {
+      margin-top: 3rem;
+    }
+
+    .featured h2, .recent-posts h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card {
+      padding: 1.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-content h1 {
+      font-size: 1.75rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+    }
+
+    .hero-image {
+      max-width: 200px;
+    }
+  }
+</style>

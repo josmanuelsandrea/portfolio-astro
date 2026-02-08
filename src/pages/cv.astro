@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="CV" description="Currículum de Josmanuel Sandrea — Full Stack Developer y fundador de Motrix Latam.">
+  <div class="container">
+    <section class="hero">
+      <h1>Currículum Vitae</h1>
+      <p class="subtitle">Resumen profesional y descarga en PDF</p>
+    </section>
+
+    <section class="summary">
+      <h2>Resumen</h2>
+      <p>
+        Desarrollador Full Stack con experiencia en ASP.NET Core, PostgreSQL, AWS, Angular.
+        Service Advisor en Scania, donde adquirí conocimiento profundo de la industria automotriz.
+        Actualmente fundador de Motrix Latam, plataforma SaaS para talleres automotrices en Latinoamérica.
+      </p>
+    </section>
+
+    <section class="download">
+      <a href="/cv.pdf" class="btn btn-primary" download>Descargar CV en PDF</a>
+      <p class="note">Si el archivo no descarga, el PDF estará disponible próximamente.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 4rem 0 2rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  .summary {
+    margin-top: 3rem;
+  }
+
+  .summary h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .summary p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+  }
+
+  .download {
+    margin-top: 3rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+  }
+
+  .note {
+    margin-top: 1rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+    }
+
+    .summary h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
